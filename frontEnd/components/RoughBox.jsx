@@ -1,39 +1,33 @@
-export function RoughRectangle({
-    x = 0,
-    y = 0,
-    width = 300,
-    height = 150,
-    strokeWidth = 1.7
-}) {
+export function RoughRectangle({ strokeWidth = .7 , className = "", children }) {
     return (
-        <svg className="absolute inset-0 overflow-visible">
-            {/* Main stroke */}
-            <path
-                d={`
-                    M ${x + 5} ${y + 5}
-                    L ${x + width - 10} ${y + 8}
-                    L ${x + width - 8} ${y + height - 10}
-                    L ${x + 8} ${y + height - 5}
-                    Z
-                `}
-                fill="none"
-                stroke="black"
-                strokeWidth={strokeWidth}
-            />
+        <div className={`relative inline-block ${className}`}>
+            {/* 1. We use a fixed viewBox (0 0 100 100) as a coordinate system */}
+            {/* 2. preserveAspectRatio="none" stretches the path to match the content */}
+            <svg 
+                className="absolute inset-0 w-full h-full -z-10" 
+                viewBox="0 0 100 100" 
+                preserveAspectRatio="none"
+            >
+                <path
+                    // Use percentages (%) to draw relative to the 100x100 viewBox
+                    d="M 2 2 L 98 3 L 97 97 L 3 98 Z"
+                    fill="none"
+                    stroke="black"
+                    strokeWidth={strokeWidth}
+                />
+                
+                <path
+                    d="M 4 3 L 95 2 L 98 95 L 2 94 Z"
+                    fill="none"
+                    stroke="black"
+                    strokeWidth=".8"
+                />
+            </svg>
 
-            {/* Secondary stroke */}
-            <path
-                d={`
-                    M ${x + 7} ${y + 6}
-                    L ${x + width - 12} ${y + 5}
-                    L ${x + width - 6} ${y + height - 8}
-                    L ${x + 6} ${y + height - 7}
-                    Z
-                `}
-                fill="none"
-                stroke="black"
-                strokeWidth="1"
-            />
-        </svg>
+            {/* The content determines the size of the wrapper */}
+            <div className="p-8"> 
+                {children}
+            </div>
+        </div>
     );
 }

@@ -1,14 +1,29 @@
 import React from "react";
 import Navbar from "../components/Navbar";
-import { RoughRectangle } from "../components/RoughBox";
+// import { RoughRectangle } from "../components/RoughBox";
+// import Thought from "../components/Thought";
+import { RouterProvider, createBrowserRouter } from "react-router-dom";
+import Problems from "../components/Problems";
+import PostitNote from "../components/PostitNote";
+import Home from "../Pages/Home";
+import Notes from "../Pages/Notes";
+import DataStructures from "../Pages/DataStructures";
+import Algorithms from "../Pages/Algorithms";
+import Layouts from "./Layouts";
 
+const router = createBrowserRouter([
+  {
+    element: <Layouts />,
+    children: [
+      { path: "/", element: <Home /> },
+      { path: "/notes", element: <Notes /> },
+      { path: "/algorithms", element: <Algorithms /> },
+      { path: "/datastructures", element: <DataStructures /> },
+    ],
+  },
+]);
 const App = () => {
-  return (
-    <div>
-      <Navbar />
-      <RoughRectangle x={80} y={100} width={400} height={200} />
-    </div>
-  );
+  return <RouterProvider router={router} />;
 };
 
 export default App;

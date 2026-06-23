@@ -9,4 +9,10 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] }), tailwindcss()
   ],
+  server: {
+    watch: {
+      usePolling: true,
+      interval: 100
+    },
+  },
 })
