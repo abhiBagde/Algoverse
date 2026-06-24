@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path, include
 from LLMText.views import LLMText
 urlpatterns = [
+    path('user/',include("users.urls")),
     path('api/gentext/',LLMText, name="LLMText"),
     path('admin/', admin.site.urls),
 ]
