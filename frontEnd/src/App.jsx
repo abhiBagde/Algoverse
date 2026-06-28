@@ -10,7 +10,10 @@ import Notes from "../Pages/Notes";
 import DataStructures from "../Pages/DataStructures";
 import Algorithms from "../Pages/Algorithms";
 import Layouts from "./Layouts";
-
+import RegisterorSignin from "../Pages/RegisterorSignin";
+import ProfileAvatar from "../Pages/ProfileAvatar";
+import ProtectedRoute from "../components/ProtectedRoute";
+import SignIn from "../Pages/SignIn";
 const router = createBrowserRouter([
   {
     element: <Layouts />,
@@ -20,6 +23,18 @@ const router = createBrowserRouter([
       { path: "/algorithms", element: <Algorithms /> },
       { path: "/datastructures", element: <DataStructures /> },
     ],
+  },
+  {
+    element: <ProtectedRoute />,
+    children: [{ path: "/auth/profileavatar", element: <ProfileAvatar /> }],
+  },
+  {
+    path: "/auth/register",
+    element: <RegisterorSignin />,
+  },
+  {
+    path: "/auth/signin",
+    element: <SignIn />,
   },
 ]);
 const App = () => {

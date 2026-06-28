@@ -2,9 +2,10 @@ from django.conf import settings
 from django.http import JsonResponse, HttpResponse
 import requests, base64
 from rest_framework.response import Response
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
 import random
 from datetime import datetime
+from rest_framework.permissions import AllowAny
 
 categories = [
     "motivation",
@@ -25,6 +26,7 @@ topic = random.choice(categories)
 
 
 @api_view(["GET"])  # required for DRF
+@permission_classes([AllowAny])
 def LLMText(request):
     invoke_url = "https://integrate.api.nvidia.com/v1/chat/completions"
     stream = False
@@ -44,11 +46,6 @@ def LLMText(request):
             {
                 "role": "user",
                 "content": f"""
-Timestamp: {datetime.now()}
-
-Generate one unique 30-word DSA thought.
-
-Random seed: {random.randint(1,100000000)}
 
 Possible styles:
 - motivational
@@ -56,8 +53,7 @@ Possible styles:
 - philosophical
 - debugging wisdom
 - interview advice
-
-Avoid clichés and previous outputs.
+Generate 30 words of content from one of the above styles for programming and data structure and algorithms students (do not specify anything just plain text)
 """,
             }
         ],

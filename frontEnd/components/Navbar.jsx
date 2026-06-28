@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { RoughRectangle } from "./RoughBox";
 import { Link, NavLink } from "react-router-dom";
+import RegisterorSignin from "../Pages/RegisterorSignin";
 const Navbar = ({ className }) => {
   const Navitems = [
     { to: "/", name: "Home" },
@@ -32,9 +33,9 @@ const Navbar = ({ className }) => {
             </NavLink>
           );
         })}
-        <p className="bg-black text-white px-3 hover:bg-[#ffef089e] hover:text-black  py- rounded-lg">
+        <Link to={"/auth/register"} className="bg-black text-white px-3 hover:bg-[#ffef089e] hover:text-black  py- rounded-lg">
           sign in
-        </p>
+        </Link>
       </div>
     </div>
   );
