@@ -1,0 +1,16 @@
+.bn-root {
+  width: 100%;
+}
+.bn-editor {
+  font-size: 18px;
+  font-family: "Pangolin", cursive;
+
+  /* From your wrapper div */
+  flex: 1;
+  width: 100%;
+  background-color: rgb(249 250 251); /* Tailwind bg-gray-50 */
+  border: 2px dashed rgb(229 231 235); /* Tailwind border-gray-200 */
+  margin-left: 0.25rem; /* mx-3 */
+  margin-right: 0.75rem; /* mx-3 */
+  padding: 0.5rem; /* p-2 */
+}

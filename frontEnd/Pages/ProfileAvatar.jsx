@@ -1,10 +1,12 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import AuthContext from "../context/AuthContext";
 
 const ProfileAvatar = () => {
   const VITE_API_URL = import.meta.env.VITE_API_URL;
   const navigate = useNavigate();
+  const { loadUser } = useContext(AuthContext);
   const [selectedAvatar, setSelectedAvatar] = useState();
   const selectAvatar = (avatar) => {
     setSelectedAvatar(avatar.name);
@@ -16,6 +18,7 @@ const ProfileAvatar = () => {
       try {
         const response = await axios.get(`${VITE_API_URL}/user/avatars`);
         setAvatars(response.data);
+        console.log(response.data);
       } catch (error) {
         console.log("failed to fetch", error);
       }
@@ -37,6 +40,7 @@ const ProfileAvatar = () => {
         },
       );
       console.log(response.data);
+      await loadUser();
       navigate("/");
     } catch (error) {
       console.log(error.response?.data);

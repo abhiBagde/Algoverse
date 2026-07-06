@@ -1,0 +1,84 @@
+[
+  {
+    "title": "👋 Welcome to AlgoVerse",
+    "content": [
+      {
+        "id": "07c389c8-f8f7-486a-a146-647a4229c80e",
+        "type": "paragraph",
+        "props": {
+          "backgroundColor": "default",
+          "textColor": "default",
+          "textAlignment": "left"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "# 🚀 DSA Success Guide\n\n> ",
+            "styles": {}
+          },
+          {
+            "type": "text",
+            "text": "Small improvements every day lead to big results over time.",
+            "styles": {
+              "italic": true
+            }
+          },
+          {
+            "type": "text",
+            "text": "\n\n------------------------------------------------------------------------\n\n# 🌱 1. Build Strong Fundamentals\n\nThink of DSA like constructing a building. A weak foundation makes\nadvanced topics difficult.\n\n## 📚 Master the Basics\n\n-   ✅ Arrays\n-   ✅ Strings\n-   ✅ Linked Lists\n-   ✅ Stacks\n-   ✅ Queues\n-   ✅ Hash Maps\n-   ✅ Trees\n-   ✅ Heaps\n-   ✅ Graphs\n-   ✅ Tries\n\nFor every data structure, understand:\n\n-   🧠 What problem it solves\n-   ⚡ Time complexity\n-   💾 Space complexity\n-   🎯 Real-world applications\n-   🔄 Common interview questions\n\n------------------------------------------------------------------------\n\n## ⏱ Learn Big-O Analysis\n\nAlways ask:\n\n-   How fast is my solution?\n-   Can I reduce nested loops?\n-   Can I use extra memory to improve speed?\n\nMemorize common complexities:\n\n  Complexity   Performance\n  ------------ ----------------------\n  O(1)         🚀 Excellent\n  O(log n)     ⭐ Very Good\n  O(n)         👍 Good\n  O(n log n)   😊 Acceptable\n  O(n²)        ⚠️ Use carefully\n  O(2ⁿ)        ❌ Avoid if possible\n\n------------------------------------------------------------------------\n\n# 🎯 2. Develop a Problem-Solving Framework\n\nInstead of jumping into coding, follow the same process every time.\n\n## ✅ Step 1 --- Read Carefully\n\n-   📖 Read the problem twice.\n-   🎯 Identify inputs and outputs.\n-   📏 Notice the constraints.\n-   ⚠️ Think about edge cases.\n\n------------------------------------------------------------------------\n\n## ✅ Step 2 --- Think Before Coding\n\nAsk yourself:\n\n-   🤔 What's the brute-force solution?\n-   🔍 Why is it slow?\n-   💡 Can a better data structure help?\n-   📈 Can the complexity be improved?\n\n------------------------------------------------------------------------\n\n## ✅ Step 3 --- Recognize Patterns\n\nMany interview questions are variations of common patterns.\n\n### 🔥 Essential Patterns\n\n-   🪟 Sliding Window\n-   👉👈 Two Pointers\n-   ➕ Prefix Sum\n-   🔍 Binary Search\n-   🌳 DFS\n-   🌲 BFS\n-   🎒 Dynamic Programming\n-   🧩 Backtracking\n-   📊 Greedy Algorithms\n-   📌 Monotonic Stack\n\nInstead of memorizing solutions, memorize ",
+            "styles": {}
+          },
+          {
+            "type": "text",
+            "text": "patterns",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "type": "text",
+            "text": ".\n\n------------------------------------------------------------------------\n\n## ✍️ Maintain a Mistake Notebook\n\nWrite down:\n\n-   ❌ Mistakes you made\n-   💡 Better approaches\n-   ⚠️ Tricky edge cases\n-   ⭐ New algorithms\n-   📖 Important observations\n\nReview it weekly.\n\n------------------------------------------------------------------------\n\n# 🏆 3. Build Long-Term Consistency\n\nDSA rewards patience more than talent.\n\n## 📅 Study Consistently\n\nInstead of:\n\n-   ❌ 40 problems on Sunday\n\nPrefer:\n\n-   ✅ 2--3 problems every day\n\nConsistency compounds.\n\n------------------------------------------------------------------------\n\n## 🔄 Revise Old Problems\n\nA useful cycle:\n\n1.  📝 Solve a problem.\n2.  📅 Revisit after one week.\n3.  📅 Revisit after one month.\n4.  💻 Solve again without looking.\n\nIf you can solve it from memory, you've truly learned it.\n\n------------------------------------------------------------------------\n\n## 🧪 Practice Smart\n\nAfter solving a question, ask:\n\n-   Could the code be shorter?\n-   Could memory usage improve?\n-   Can another algorithm solve it?\n-   Would I explain this in an interview?\n\n------------------------------------------------------------------------\n\n## 🏁 Participate in Contests\n\nBenefits include:\n\n-   ⚡ Faster thinking\n-   🧠 Better problem recognition\n-   ⏳ Time management\n-   💪 Confidence under pressure\n\nDon't chase ratings---chase improvement.\n\n------------------------------------------------------------------------\n\n# 💻 Write Clean Code\n\nGood code should be easy to read.\n\n### ✅ Use\n\n-   Meaningful variable names\n-   Small functions\n-   Helpful comments\n-   Consistent formatting\n\nAvoid unnecessary complexity.\n\n------------------------------------------------------------------------\n\n# 🌍 Build Projects Too\n\nDSA alone is not enough.\n\nCombine it with:\n\n-   🌐 Web Development\n-   🤖 AI/ML\n-   🗄 Databases\n-   ⚙️ Backend Development\n-   🧩 APIs\n-   🌱 Git & GitHub\n\nEmployers value engineers who can both ",
+            "styles": {}
+          },
+          {
+            "type": "text",
+            "text": "solve problems",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "type": "text",
+            "text": " and ",
+            "styles": {}
+          },
+          {
+            "type": "text",
+            "text": "build\nproducts",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "type": "text",
+            "text": ".\n\n------------------------------------------------------------------------\n\n# ⭐ Final Advice\n\nRemember these principles:\n\n-   🎯 Understand before memorizing.\n-   📚 Learn concepts deeply.\n-   🔁 Revise regularly.\n-   🧠 Think before coding.\n-   📈 Measure progress over months, not days.\n-   🚀 Stay consistent.\n-   💪 Difficult problems build stronger intuition.\n-   🎉 Celebrate small wins.\n\n------------------------------------------------------------------------\n\n> ",
+            "styles": {}
+          },
+          {
+            "type": "text",
+            "text": "\"Every expert was once a beginner who refused to give up.\"",
+            "styles": {
+              "bold": true
+            }
+          },
+          {
+            "type": "text",
+            "text": " 🚀\n",
+            "styles": {}
+          }
+        ],
+        "children": []
+      }
+    ]
+  }
+]

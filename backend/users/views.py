@@ -2,16 +2,21 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework import status
 from django.contrib.auth import authenticate
-from .serializer import UserRegisterSerializer, UserAvatarUpdateSerializer
+from .serializer import (
+    UserRegisterSerializer,
+    UserAvatarUpdateSerializer,
+    UserDataSerializer,
+)
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from .models import User
 from rest_framework_simplejwt.tokens import RefreshToken
+from notes.views import create_default_notes
 
 # Create your views here.
 
 
 class AvatarPatch(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
     def patch(self, request):
         serializer = UserAvatarUpdateSerializer(
@@ -76,6 +81,14 @@ class SignIn(APIView):
         )
 
 
+class UserData(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        serializer = UserDataSerializer(request.user)
+        return Response(serializer.data)
+
+
 class UserRegister(APIView):
     permission_classes = [AllowAny]
 
@@ -85,6 +98,8 @@ class UserRegister(APIView):
 
         if serializer.is_valid():
             user = serializer.save()
+
+            create_default_notes(user)
             refresh = RefreshToken.for_user(user)
 
             tokens = {"refresh": str(refresh), "access": str(refresh.access_token)}

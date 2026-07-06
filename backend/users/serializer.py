@@ -8,6 +8,12 @@ class UserAvatarUpdateSerializer(serializers.ModelSerializer):
         fields = ["profileAvatar"]
 
 
+class UserDataSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ["username", "email", "profileAvatar"]
+
+
 class UserRegisterSerializer(serializers.ModelSerializer):
     class Meta:
         model = User

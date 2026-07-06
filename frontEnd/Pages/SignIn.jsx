@@ -2,13 +2,14 @@ import React from "react";
 import { Form, Link, Navigate, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGoogle } from "@fortawesome/free-brands-svg-icons";
-import { useState } from "react";
+import { useState, useContext } from "react";
 import axios from "axios";
+import AuthContext from "../context/AuthContext";
 
 const SignIn = () => {
   const navigate = useNavigate();
   const [error, setError] = useState("");
-
+  const { loadUser } = useContext(AuthContext);
   const apiUrl = import.meta.env.VITE_API_URL;
 
   const [password, setPassword] = useState("");
@@ -22,9 +23,8 @@ const SignIn = () => {
       });
       localStorage.setItem("refresh", response.data.refresh);
       localStorage.setItem("access", response.data.access);
-
+      await loadUser();
       navigate("/");
-      console.log(response);
     } catch (error) {
       const data = error.response?.data;
 
