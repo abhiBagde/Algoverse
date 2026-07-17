@@ -1,10 +1,9 @@
 import React, { useRef, useState } from "react";
 import axios from "axios";
 
-const CreateNoteModal = ({ closeCD }) => {
+const CreateNoteModal = ({ closeCD, getNotesList }) => {
   const modalRef = useRef();
   const [titleInput, setTitleInput] = useState("");
-
   //Creating New Note
 
   const VITE_API_URL = import.meta.env.VITE_API_URL;
@@ -39,7 +38,7 @@ const CreateNoteModal = ({ closeCD }) => {
         headers: { Authorization: `Bearer ${token}` },
       },
     );
-
+    getNotesList();
     closeCD();
   };
 

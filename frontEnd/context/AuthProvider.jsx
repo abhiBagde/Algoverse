@@ -2,12 +2,10 @@ import React, { useEffect, useState, useMemo } from "react";
 import axios from "axios";
 import AuthContext from "./AuthContext";
 
-const VITE_API_URL = import.meta.env.VITE_API_URL;
-
 export default function AuthProvider({ children }) {
   const [authUser, setAuthUser] = useState(null);
   const [loading, setLoading] = useState(true);
-
+  const VITE_API_URL = import.meta.env.VITE_API_URL;
   // Derived state
   const isLoggedIn = authUser !== null;
   const [authTrigger, setAuthTrigger] = useState(false);
@@ -78,7 +76,14 @@ export default function AuthProvider({ children }) {
 
   // Memoize the context value to prevent unnecessary re-renders of consumer components
   const value = useMemo(
-    () => ({ authUser, setAuthUser, loading, loadUser, isLoggedIn }),
+    () => ({
+      authUser,
+      setAuthUser,
+      VITE_API_URL,
+      loading,
+      loadUser,
+      isLoggedIn,
+    }),
     [authUser, loading],
   );
 

@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import { RoughRectangle } from "./RoughBox";
+import { RoughRectangle } from "./graphics/RoughBox";
 import { Link, NavLink } from "react-router-dom";
 import RegisterorSignin from "../Pages/RegisterorSignin";
 import AuthContext from "../context/AuthContext";

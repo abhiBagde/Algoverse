@@ -1,7 +1,7 @@
 import axios from "axios";
 import React, { useRef, useState } from "react";
 
-const DeleteNoteModal = ({ noteList, closeMD, activeNote }) => {
+const DeleteNoteModal = ({ getNotesList, noteList, closeMD, activeNote }) => {
   const modalRef = useRef();
   const selectedNote = noteList.find((note) => note.noteId === activeNote);
 
@@ -20,6 +20,7 @@ const DeleteNoteModal = ({ noteList, closeMD, activeNote }) => {
     const res = await axios.delete(`${VITE_API_URL}/notes/${activeNote}/`, {
       headers: { Authorization: `Bearer ${token}` },
     });
+    getNotesList();
     closeMD();
   };
 

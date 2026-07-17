@@ -1,5 +1,4 @@
 import React from "react";
-import { RoughRectangle } from "./RoughBox";
 
 const RecentNotes = ({ className }) => {
   return (

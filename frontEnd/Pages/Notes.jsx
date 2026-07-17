@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import NoteSidebar from "../components/NoteSidebar";
 import NoteEditor from "../components/NoteEditor";
-import RoughLine from "../components/RoughLine";
 import CreateNoteModal from "../components/CreateNoteModal";
 import DeleteNoteModal from "../components/DeleteNoteModal";
 import axios from "axios";
@@ -45,13 +44,14 @@ const Notes = () => {
     setModalCreateOpen(false);
   };
   // Fetching notes from the database
+  const getNotesList = async () => {
+    const response = await axios.get(`${VITE_API_URL}/notes/notelist/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    setNoteList(response.data);
+  };
+
   useEffect(() => {
-    const getNotesList = async () => {
-      const response = await axios.get(`${VITE_API_URL}/notes/notelist/`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      setNoteList(response.data);
-    };
     getNotesList();
   }, [activeNote]);
 
@@ -69,11 +69,15 @@ const Notes = () => {
         <DeleteNoteModal
           activeNote={activeNote}
           noteList={noteList}
+          getNotesList={getNotesList}
           closeMD={() => setModalDeleteOpen(false)}
         />
       )}
       {modalCreateOpen && (
-        <CreateNoteModal closeCD={() => setModalCreateOpen(false)} />
+        <CreateNoteModal
+          getNotesList={getNotesList}
+          closeCD={() => setModalCreateOpen(false)}
+        />
       )}
 
       <NoteEditor

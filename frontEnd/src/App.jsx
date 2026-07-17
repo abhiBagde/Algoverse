@@ -2,7 +2,11 @@ import React from "react";
 import Navbar from "../components/Navbar";
 // import { RoughRectangle } from "../components/RoughBox";
 // import Thought from "../components/Thought";
-import { RouterProvider, createBrowserRouter } from "react-router-dom";
+import {
+  RouterProvider,
+  UNSAFE_RemixErrorBoundary,
+  createBrowserRouter,
+} from "react-router-dom";
 import Problems from "../components/Problems";
 import PostitNote from "../components/PostitNote";
 import Home from "../Pages/Home";
@@ -14,14 +18,30 @@ import RegisterorSignin from "../Pages/RegisterorSignin";
 import ProfileAvatar from "../Pages/ProfileAvatar";
 import ProtectedRoute from "../components/ProtectedRoute";
 import SignIn from "../Pages/SignIn";
+import GlobalContext, { GlobalProvider } from "../components/globalVar";
+import { DSProvider } from "../components/DSGlobal";
 const router = createBrowserRouter([
   {
     element: <Layouts />,
     children: [
       { path: "/", element: <Home /> },
       { path: "/notes", element: <Notes /> },
-      { path: "/algorithms", element: <Algorithms /> },
-      { path: "/datastructures", element: <DataStructures /> },
+      {
+        path: "/algorithms",
+        element: (
+          <GlobalProvider>
+            <Algorithms />
+          </GlobalProvider>
+        ),
+      },
+      {
+        path: "/datastructures",
+        element: (
+          <DSProvider>
+            <DataStructures />
+          </DSProvider>
+        ),
+      },
     ],
   },
   {

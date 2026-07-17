@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import Navbar from "../components/Navbar";
-import { RoughRectangle } from "../components/RoughBox";
+import { RoughRectangle } from "../components/graphics/RoughBox";
 import Thought from "../components/Thought";
 import { Routes, Route } from "react-router-dom";
 import Problems from "../components/Problems";

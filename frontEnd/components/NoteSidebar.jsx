@@ -1,5 +1,7 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useContext, useState } from "react";
+
+import AuthContext from "../context/AuthContext";
 const NoteSidebar = ({
   className,
   setModalDeleteOpen,
@@ -8,6 +10,10 @@ const NoteSidebar = ({
   setActiveNote,
   setModalCreateOpen,
 }) => {
+  const { loadUser } = useContext(AuthContext);
+  useEffect(() => {
+    loadUser();
+  }, [noteList]);
   return (
     <div className={`${className} pt-1 gap-4 `}>
       <p className="text-lg  ">Notes :</p>
