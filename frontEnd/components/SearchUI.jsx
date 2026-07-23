@@ -26,6 +26,7 @@ const SortingUI = () => {
     array,
     setValue,
     speed,
+    activeSection,
     setSpeed,
     setAnimate,
   } = useGlobal();
@@ -107,7 +108,7 @@ const SortingUI = () => {
 
     setAnimate(false);
     setCurrStep([]);
-  }, [value, activeAlgorithm]);
+  }, [value, activeAlgorithm, activeSection]);
   useEffect(() => {
     if (!containerRef.current) return;
 
@@ -176,7 +177,7 @@ const SortingUI = () => {
                   <div key={index} className="  p-0 m-0">
                     {/* {console.log("barWidth , BarHeight", barWidth(arr), BarHeight())} */}
                     <RoughSqaure
-                      text={arr} 
+                      text={arr}
                       width={31}
                       height={29}
                       fill={fill}
@@ -209,7 +210,8 @@ const SortingUI = () => {
                   <div key={index} className="  p-0 m-0">
                     {/* {console.log("barWidth , BarHeight", barWidth(arr), BarHeight())} */}
                     <RoughSqaure
-                      text={arr} className={'flex flex-col items-center justify-center'}
+                      text={arr}
+                      className={"flex flex-col items-center justify-center"}
                       width={31}
                       height={29}
                       fill={fill}

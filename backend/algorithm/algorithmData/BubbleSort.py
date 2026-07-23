@@ -3,9 +3,13 @@ BubbleSort = {
   "category": "Sorting Algorithms",
   "type": "Comparison sort, stable, in-place",
   "bestTime": "O(n)",
-  "worstTime": "O(n^2)",
-  "spaceComplexity": "O(1)",
+  "worstTime": "O(n^2)","bestSpaceComplexity": "O(1)",
+"worstSpaceComplexity": "O(1)",
+
   "explanation": "Bubble Sort repeatedly passes through the list, compares adjacent items, and swaps them when they are out of order.",
+  "complexityExplanation":
+"Bubble Sort repeatedly compares adjacent elements and swaps them if they are in the wrong order. In the best case (already sorted), only one pass is required. In the average and worst cases, every element may need to be compared with every other element, resulting in O(n²) time.",
+
   "stepByStep": [
   "1. Start at the beginning of the array.",
   "2. Compare the first two elements.",
@@ -45,7 +49,7 @@ class BubbleSortAlgo:
                 #     # print(self.steps[i], "\n")
                 # # print(len(self.steps))
 
-                # break
+                break
         return self.steps
 
 

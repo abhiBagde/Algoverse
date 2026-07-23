@@ -4,7 +4,12 @@ InorderTraversal = {
   "type": "Tree traversal (left-root-right)",
   "bestTime": "O(n)",
   "worstTime": "O(n)",
-  "spaceComplexity": "O(h)",
+  
+"bestSpaceComplexity": "O(h)",
+"worstSpaceComplexity": "O(n)",
+
+"complexityExplanation":
+"Inorder Traversal visits every node exactly once in left-root-right order, producing O(n) time complexity.",
   "explanation": "Inorder Traversal visits left subtree first, then root, then right subtree.",
   "stepByStep": [
   "1. Traverse the left subtree in inorder.",

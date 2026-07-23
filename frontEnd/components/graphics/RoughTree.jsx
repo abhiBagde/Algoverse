@@ -1,8 +1,9 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Children } from "react";
 import rough from "roughjs";
+import { useGlobal } from "../globalVar";
 
-export default function RoughGraph({
+export default function RoughTree({
   fill,
   height,
   x,
@@ -15,12 +16,21 @@ export default function RoughGraph({
   xGap,
   width,
   text,
+  steps,
   circleFill,
 }) {
   const canvasRef = useRef(null);
   const Cheight = height + 10;
   const Cwidth = width + 10;
 
+  //Animating steps Constants
+  const { animate, setAnimate, speed } = useGlobal();
+
+  const [currStep, setCurrStep] = useState(0);
+  const frame = steps[currStep];
+  const visitedSet = new Set(frame?.visited || []);
+  const current = frame?.current;
+  console.log(visitedSet);
   //generateOffset for the child nodes
   const generateOffset = (len, gap) => {
     const offset = [];
@@ -58,61 +68,84 @@ export default function RoughGraph({
 
   // Draw The tree by taking the tree adjacent list
   const drawTree = (tree, rc, ctx) => {
-    //intialize x and y for the first node
-    let x = width / 2;
-    let y = 50;
-
-    function findRoot(tree) {
+    const findRoot = (tree) => {
       const children = new Set();
+      Object.values(tree).forEach((childlist) => {
+        childlist.forEach((child) => {
+          children.add(child);
+        });
+      });
+      for (const node of Object.keys(tree)) {
+        if (!children.has(node)) {
+          return node;
+        }
+      }
+      return null;
+    };
 
-      Object.values(tree).forEach((arr) => {
-        arr.forEach((node) => children.add(node));
+    //compute positions using DFS
+    const positions = {};
+    let nextX = 0;
+
+    function layout(node, depth) {
+      const children = tree[node] || [];
+      if (children.length === 0) {
+        positions[node] = {
+          x: nextX,
+          y: depth,
+        };
+        nextX++;
+        return;
+      }
+      children.forEach((child) => {
+        layout(child, depth + 1);
       });
 
-      return Object.keys(tree).find((node) => !children.has(node));
+      const first = positions[children[0]];
+      const last = positions[children[children.length - 1]];
+
+      positions[node] = {
+        x: (first.x + last.x) / 2,
+        y: depth,
+      };
     }
-    const positions = {};
-
-    function layout(node, x, y, spacing) {
-      positions[node] = { x, y };
-
-      const children = tree[node];
-
-      if (children) {
-        const offsets = generateOffset(children.length, spacing);
-
-        children.forEach((child, i) => {
-          layout(child, x + offsets[i], y + yGap, spacing / 2);
-        });
-      }
-    }
-    //Calculating positions
     const root = findRoot(tree);
 
-    layout(root, width / 2, 50, xGap);
-    console.log("hello", positions);
-    const keys = Object.keys(positions);
+    layout(root, 0);
+
+    //converting points to positions
+    Object.keys(positions).forEach((node) => {
+      positions[node].x = 50 + positions[node].x * xGap;
+      positions[node].y = 50 + positions[node].y * yGap;
+    });
     //Draw Arrows
-    Object.keys(tree).forEach((key) => {
-      console.log(
-        tree[key].forEach((child) => {
-          drawArrow(
-            rc,
-            positions[key].x,
-            positions[key].y,
-            positions[child].x,
-            positions[child].y + yArrow,
-          );
-        }),
-      );
+    Object.entries(tree).forEach(([parent, children]) => {
+      children.forEach((child) => {
+        drawArrow(
+          rc,
+          positions[parent].x,
+          positions[parent].y,
+          positions[child].x,
+          positions[child].y + yArrow,
+        );
+      });
     });
 
     //Draw Circles
-    keys.forEach((key, id) => {
-      x = positions[key].x;
-      y = positions[key].y;
+    Object.keys(positions).forEach((node, id) => {
+      //coloring according to state
+      let fillColor = circleFill;
+      console.log("node :", node);
+      if (visitedSet.has(node)) fillColor = "#4ade80";
+
+      if (current === node) fillColor = "#ef4444";
+
+      if (frame?.path?.includes(node)) fillColor = "#A5F3FC";
+
+      x = positions[node].x;
+      y = positions[node].y;
       rc.circle(x, y, circleSize, {
-        fill: circleFill,
+        fill: fillColor,
         stroke: "black",
         fillStyle: "solid",
         // strokeWidth: Math.max(0.5, 222 / 35),
@@ -125,22 +158,55 @@ export default function RoughGraph({
       ctx.fillStyle = "black";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(key, x, y);
+      ctx.fillText(node, x, y);
     });
   };
+  //Animateing steps
+  useEffect(() => {
+    if (!animate) return;
+    let i = 0;
+    const interval = setInterval(() => {
+      setCurrStep(i);
+      i++;
+      if (i >= steps.length) {
+        clearInterval(interval);
+        setAnimate(false);
+      }
+    }, speed);
+    return () => clearInterval(interval);
+  }, [animate, steps]);
   useEffect(() => {
     // Ensure the canvas element is available in the DOM
     if (width <= 0 || height <= 0) return;
     if (canvasRef.current) {
-      const rc = rough.canvas(canvasRef.current);
+      const canvas = canvasRef.current;
+      const ctx = canvas.getContext("2d");
 
-      // Clear canvas before drawing to prevent duplicates during re-renders
-      const ctx = canvasRef.current.getContext("2d");
-      ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
+      // Device Pixel Ratio
+      const dpr = window.devicePixelRatio || 1;
+
+      // Set the actual canvas resolution
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+
+      // Keep the displayed size unchanged
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+
+      // Reset transform before scaling
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+      // Scale drawing operations
+      ctx.scale(dpr, dpr);
+
+      // Clear using CSS dimensions
+      ctx.clearRect(0, 0, width, height);
+
+      const rc = rough.canvas(canvas);
 
       drawTree(tree, rc, ctx);
     }
-  }, [height, width, fill]); // Empty dependency array ensures this runs once on mount
+  }, [height, width, fill, tree, steps, currStep]); // Empty dependency array ensures this runs once on mount
 
   return (
     <div className={`flex  items-center justify-center ${className}`}>

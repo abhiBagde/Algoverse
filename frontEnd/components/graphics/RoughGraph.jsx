@@ -17,9 +17,11 @@ export default function RoughGraph({
   text,
   circleFill,
 }) {
+  console.log("Generated Graph :", graph);
+
   const canvasRef = useRef(null);
-  const Cheight = height + 10;
-  const Cwidth = width + 10;
+  const Cheight = height;
+  const Cwidth = width;
 
   //generateOffset for the child nodes
   const generateOffset = (len, gap) => {
@@ -84,7 +86,7 @@ export default function RoughGraph({
     //intialize x and y for the first node
     let y = width / 2;
     let x = 50;
-    let ny = width / 2;
+    let ny = height / 2;
     let nx = 50;
     let parent = null;
     let prevKey = "";
@@ -181,10 +183,10 @@ export default function RoughGraph({
       drawCircle(graph, rc, ctx);
       // drawTree(tree, rc, ctx);
     }
-  }, [height, width, fill]); // Empty dependency array ensures this runs once on mount
+  }, [height, width, fill, graph]); // Empty dependency array ensures this runs once on mount
 
   return (
-    <div className={`flex  items-center justify-center ${className}`}>
+    <div className={`flex items-center justify-center ${className}`}>
       <canvas ref={canvasRef} width={Cwidth} height={Cheight} />
       {/* 
       <p className="absolute inset-0 flex items-center justify-center text-black text-sm pointer-events-none">

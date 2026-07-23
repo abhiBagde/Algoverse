@@ -3,9 +3,9 @@ import { Children, createContext, useContext, useState } from "react";
 const GlobalContext = createContext();
 
 export const GlobalProvider = ({ children }) => {
-  const [value, setValue] = useState(50); // slider value
-  const [activeSection, setActiveSection] = useState(null);
-  const [activeAlgorithm, setActiveAlgorithm] = useState(null);
+  const [value, setValue] = useState(30); // slider value
+  const [activeSection, setActiveSection] = useState("Tree Algorithms");
+  const [activeAlgorithm, setActiveAlgorithm] = useState("Preorder Traversal");
   const access = localStorage.getItem("access");
   const [array, setArray] = useState([]);
 
@@ -25,7 +25,7 @@ export const GlobalProvider = ({ children }) => {
 
         activeSection,
         setActiveSection,
-
+        VITE_API_URL,
         activeAlgorithm,
         setActiveAlgorithm,
 

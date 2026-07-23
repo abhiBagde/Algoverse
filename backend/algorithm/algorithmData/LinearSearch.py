@@ -4,8 +4,11 @@ LinearSearch = {
   "type": "Sequential search, no precondition",
   "bestTime": "O(1)",
   "worstTime": "O(n)",
-  "spaceComplexity": "O(1)",
+"bestSpaceComplexity": "O(1)",
+"worstSpaceComplexity": "O(1)",
   "explanation": "Linear Search checks each element one by one until the target is found or the list ends.",
+  "complexityExplanation":
+"Linear Search checks elements one by one until the target is found or the array ends. The best case occurs when the first element matches, while the worst case requires examining every element.",
   "stepByStep": [
   "1. Start at the first element.",
   "2. Compare the current element to the target.",

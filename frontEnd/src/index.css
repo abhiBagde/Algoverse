@@ -6,7 +6,11 @@
   font-weight: 400;
   font-style: normal;
 }
-
+.no-scrollbar-arrows::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
 /* Hide spinner buttons */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {

@@ -6,6 +6,7 @@ import {
   useState,
 } from "react";
 import RoughBox from "./graphics/RoughBoxE";
+import RoughTree from "./graphics/RoughTree";
 import { useGlobal } from "./globalVar";
 import ComplexityRunBar from "./ComplexityRunBar";
 import axios from "axios";
@@ -23,11 +24,13 @@ const SortingUI = () => {
     setArray,
     array,
     setValue,
+    activeSection,
     speed,
     setAnimate,
   } = useGlobal();
   const [divWidth, setDivWidth] = useState(0);
   const [divHeight, setDivHeight] = useState(0);
+  const [mergeTreeData, setMergeTreeData] = useState(null);
 
   const [displayArray, setDisplayArray] = useState([]);
   const cancelAnimation = useRef(false);
@@ -58,7 +61,7 @@ const SortingUI = () => {
     const res = await axios.post(`${VITE_API_URL}algorithm/${algo}/`, {
       array: array,
     });
-
+    console.log(res);
     setAnimate(true);
     animateDisplay(res.data.steps);
   };

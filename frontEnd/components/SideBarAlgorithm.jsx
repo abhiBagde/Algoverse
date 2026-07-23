@@ -9,8 +9,8 @@ const SideBarAlgorithm = ({}) => {
         "Bubble Sort",
         "Selection Sort",
         "Insertion Sort",
-        "Merge Sort",
-        "Quick Sort",
+        // "Merge Sort",
+        // "Quick Sort",
       ],
     },
     {
@@ -23,18 +23,18 @@ const SideBarAlgorithm = ({}) => {
         "Breadth First Search (BFS)",
         "Depth First Search (DFS)",
         "Dijkstra",
-        "A*",
-        "Topological Sort",
+        // "A*",
+        // "Topological Sort",
       ],
     },
     {
       title: "Tree Algorithms",
       algorithms: [
         "Preorder Traversal",
-        "Inorder Traversal",
+        // "Inorder Traversal",
         "Postorder Traversal",
-        "Binary Search Tree",
-        "AVL Tree",
+        // "Binary Search Tree",
+        // "AVL Tree",
       ],
     },
     // {
@@ -62,9 +62,13 @@ const SideBarAlgorithm = ({}) => {
     activeAlgorithm,
     setActiveSection,
     activeSection,
+    animate,
+    setAnimate,
     setActiveAlgorithm,
   } = useGlobal();
-
+  useEffect(() => {
+    setAnimate(false);
+  }, [activeAlgorithm, activeSection]);
   return (
     <div className=" overflow-scroll  ml-4 w-[20%] scrollbar-none justify-center gap-5 flex flex-col ">
       {algorithmCategories.map((title, i) => (
@@ -72,15 +76,15 @@ const SideBarAlgorithm = ({}) => {
           <p
             onClick={() => {
               setActiveAlgorithm(null);
-              !(activeSection === title)
-                ? setActiveSection(title)
+              !(activeSection === title.title)
+                ? setActiveSection(title.title)
                 : setActiveSection(null);
             }}
-            className={`text-lg w-fit px-2 whitespace-nowrap   ${activeSection === title ? "bg-yellow-200 rounded-md -rotate-1" : ""}`}
+            className={`text-lg w-fit px-2 whitespace-nowrap   ${activeSection === title.title ? "bg-yellow-200 rounded-md -rotate-1" : ""}`}
           >
             {title.title}
           </p>
-          {activeSection === title &&
+          {activeSection === title.title &&
             title.algorithms.map((algos, index) => (
               <p
                 onClick={() => {

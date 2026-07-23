@@ -13,6 +13,7 @@ import SearchUI from "./SearchUI";
 import ComplexityRunBar from "./ComplexityRunBar";
 import GlobalContext, { useGlobal } from "./globalVar";
 import GraphUI from "./GraphUI";
+import TreeUI from "./TreeUI";
 const AlgorithmSection = () => {
   const {
     activeAlgorithm,
@@ -40,7 +41,7 @@ const AlgorithmSection = () => {
     const algo = !activeAlgorithm
       ? null
       : activeAlgorithm.replaceAll(" ", "").toLowerCase();
-    console.log(`${VITE_API_URL}algorithm/${algo}`);
+    // console.log(`${VITE_API_URL}algorithm/${algo}`);
     const res = await axios.get(`${VITE_API_URL}algorithm/${algo}`);
     setActiveAlgorithmData(res.data);
   };
@@ -60,23 +61,15 @@ const AlgorithmSection = () => {
           Select a algorithm to work on...
         </p>
       ) : (
-        <div className="flex flex-row w-full  gap-2">
-          <div className="flex flex-col w-[65%] h-full  transition-normal duration-500  border-dashed rounded-2xl border-black/40 ">
-            {console.log(activeSection)}
-            {activeSection.title === "Sorting Algorithms" ? (
-              <SortingUI />
-            ) : (
-              "jia"
-            )}
-            {activeSection.title === "Searching Algorithms" ? (
-              <SearchUI />
-            ) : (
-              "jia"
-            )}
-            {activeSection === "Graph Algorithms" ? <GraphUI /> : "jia"}
+        <div className="flex flex-row h-full   w-full  gap-5">
+          <div className="flex flex-col w-[65%] h-full justify-between  transition-normal duration-500  border-dashed rounded-2xl border-black/40 ">
+            {activeSection === "Sorting Algorithms" ? <SortingUI /> : <></>}
+            {activeSection === "Searching Algorithms" ? <SearchUI /> : <></>}
+            {activeSection === "Graph Algorithms" ? <GraphUI /> : <></>}
+            {activeSection === "Tree Algorithms" ? <TreeUI /> : <></>}
 
             {activeAlgorithmData ? (
-              <div className="flex flex-col pt-1 gap-.5  ">
+              <div className="flex   flex-col   ">
                 <div className="flex  text-md flex-row justify-between pr-22 ">
                   <div>
                     <p className="text-sm text-black/70">Best Case </p>

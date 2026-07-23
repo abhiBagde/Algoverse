@@ -4,22 +4,38 @@ import RunButton from "./graphics/RunButton";
 import { useGlobal } from "./globalVar";
 
 const ComplexityRunBar = ({ runAlgo }) => {
-  const { setSpeed, activeSection, speed, animate, value, setValue } =
-    useGlobal();
+  const {
+    setSpeed,
+    activeSection,
+    speed,
+    animate,
+    activeAlgorithm,
+    value,
+    setValue,
+  } = useGlobal();
+  const RunButtonAlgorithms = [
+    "Bubble Sort",
+    "Selection Sort",
+    "Depth First Search (DFS)",
+    "Insertion Sort",
+    "Preorder Traversal",
+    "Inorder Traversal",
+    "Postorder Traversal",
+  ];
   return (
     <div
-      className={`flex ${animate ? "pointer-events-none " : ""}flex flex-row pt-1 pr-2 justify-between w-full items-center`}
+      className={`relative   z-20 flex ${animate ? "pointer-events-none " : ""}flex flex-row pt-1 justify-between w-full items-center`}
     >
       <p className="text-lg "> Complexity</p>{" "}
       <RoughSlider className={" h-13 w-58"} hoverProp={``} />
-      {activeSection.title === "Sorting Algorithms" ? (
+      {RunButtonAlgorithms.includes(activeAlgorithm) ? (
         <RunButton
           hheight={30}
           wwidth={55}
           text={"Run"}
           color={"#A5F3FC"}
           onClick={() => runAlgo()}
-          className={"-top-1  items-center hover:cursor-pointer"}
+          className={"-top-1   items-center hover:cursor-pointer"}
         />
       ) : (
         ""
