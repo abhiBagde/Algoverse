@@ -24,6 +24,7 @@ export default function RoughTree({
   const Cwidth = width + 10;
 
   //Animating steps Constants
+
   const { animate, setAnimate, speed } = useGlobal();
 
   const [currStep, setCurrStep] = useState(0);
