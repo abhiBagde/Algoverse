@@ -31,7 +31,11 @@ SECRET_KEY = "django-insecure-#n8o4bs9el-0rbidx6*-p%j4^xk+b2ta#fb*6)e%x-@g%xdl+w
 DEBUG = True
 
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "algoverse-backend-cefg.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
 
 # Envirement Variables
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
