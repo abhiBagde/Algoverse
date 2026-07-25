@@ -16,7 +16,7 @@ const RegisterorSignin = () => {
   async function handleSubmit(e) {
     e.preventDefault();
     try {
-      const response = await axios.post(`${apiUrl}/user/register/`, {
+      const response = await axios.post(`${apiUrl}user/register/`, {
         username: userName,
         password: password,
         email: email,
@@ -35,7 +35,7 @@ const RegisterorSignin = () => {
   }
   const login = useGoogleLogin({
     onSuccess: async (tokenResponse) => {
-      const response = await axios.post(`${apiUrl}/user/google-login/`, {
+      const response = await axios.post(`${apiUrl}user/google-login/`, {
         access_token: tokenResponse.access_token,
       });
       localStorage.setItem("refresh", response.data.refresh);
