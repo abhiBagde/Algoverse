@@ -14,7 +14,6 @@ An interactive platform that transforms abstract algorithms into intuitive visua
 ![Python](https://img.shields.io/badge/Python-3.12-yellow?logo=python)
 ![JWT](https://img.shields.io/badge/Auth-JWT-orange)
 ![Google OAuth](https://img.shields.io/badge/Login-Google%20OAuth-red?logo=google)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
 </div>
 
