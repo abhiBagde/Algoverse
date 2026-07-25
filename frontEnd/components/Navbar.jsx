@@ -47,7 +47,7 @@ const Navbar = ({ className }) => {
             <Link className="text-white hover:cursor-pointer rounded-lg">
               <img
                 className="w-9 h-9 rounded-full object-cover"
-                src={`${VITE_API_URL}static/avatars/${authUser.profileAvatar}`}
+                src={`${VITE_API_URL}/static/avatars/${authUser.profileAvatar}`}
                 alt="User Profile"
               />
             </Link>
