@@ -1,13 +1,15 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Form, Link, Navigate, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGoogle } from "@fortawesome/free-brands-svg-icons";
 import { useState } from "react";
 import axios from "axios";
 import { useGoogleLogin } from "@react-oauth/google";
+import AuthContext from "../context/AuthContext";
 
 const RegisterorSignin = () => {
   const navigate = useNavigate();
+  const { loadUser } = useContext(AuthContext);
   const apiUrl = import.meta.env.VITE_API_URL;
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
@@ -21,9 +23,10 @@ const RegisterorSignin = () => {
         password: password,
         email: email,
       });
+
       localStorage.setItem("refresh", response.data.refresh);
       localStorage.setItem("access", response.data.access);
-
+      await loadUser();
       navigate("/auth/profileavatar");
     } catch (error) {
       setError(
