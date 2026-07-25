@@ -37,7 +37,7 @@ const Thought = ({ className }) => {
           Welcome Coder,<br></br>
         </span>
       )}
-      {programmingThoughts[Math.floor(1 + Math.random() * 10)]}
+      {programmingThoughts[1 + Math.floor(Math.random() * 10)]}
     </p>
   );
 };
