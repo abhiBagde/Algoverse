@@ -58,7 +58,7 @@ const SortingUI = () => {
     if (animate) return;
     cancelAnimation.current = false;
     const algo = activeAlgorithm.replaceAll(" ", "").toLowerCase();
-    const res = await axios.post(`${VITE_API_URL}algorithm/${algo}/`, {
+    const res = await axios.post(`${VITE_API_URL}/algorithm/${algo}/`, {
       array: array,
     });
     setAnimate(true);

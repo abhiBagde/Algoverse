@@ -1,6 +1,6 @@
 @import "tailwindcss";
 :root {
-  background-image: url("./assets/background.png");
+  background-image: url("./dist/assets/background.png");
   background-size: cover;
   font-family: "Pangolin", cursive;
   font-weight: 400;

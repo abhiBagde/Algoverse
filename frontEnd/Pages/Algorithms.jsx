@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import SideBarAlgorithm from "../components/SideBarAlgorithm";
 import AlgorithmSection from "../components/AlgorithmSection";
-import axios from "axios";
+
 import GlobalContext, {
   GlobalProvider,
   useGlobal,

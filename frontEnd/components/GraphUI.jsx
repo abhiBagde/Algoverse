@@ -101,7 +101,7 @@ const GraphUI = () => {
     // Run Algorithm
     const runAlgo = async () => {
       const algo = activeAlgorithm.replaceAll(" ", "").toLowerCase();
-      const res = await axios.post(`${VITE_API_URL}algorithm/${algo}/`, {
+      const res = await axios.post(`${VITE_API_URL}/algorithm/${algo}/`, {
         array: graph,
         startNode: startNode,
         goalNode: goalNode,
@@ -147,7 +147,7 @@ const GraphUI = () => {
     // Run Algorithm
     const runAlgoD = async () => {
       const algo = activeAlgorithm.replaceAll(" ", "").toLowerCase();
-      const res = await axios.post(`${VITE_API_URL}algorithm/${algo}/`, {
+      const res = await axios.post(`${VITE_API_URL}/algorithm/${algo}/`, {
         array: graph,
         startNode: startNode,
         goalNode: goalNode,
@@ -247,7 +247,7 @@ const GraphUI = () => {
     // Run Algorithm
     const runAlgoD = async () => {
       const algo = activeAlgorithm.replaceAll(" ", "").toLowerCase();
-      const res = await axios.post(`${VITE_API_URL}algorithm/${algo}/`, {
+      const res = await axios.post(`${VITE_API_URL}/algorithm/${algo}/`, {
         array: graph,
         startNode: startNode,
         goalNode: goalNode,
@@ -348,7 +348,7 @@ const GraphUI = () => {
     // Run Algorithm
     const runAlgoBFS = async () => {
       const algo = activeAlgorithm.replaceAll(" ", "").toLowerCase();
-      const res = await axios.post(`${VITE_API_URL}algorithm/${algo}/`, {
+      const res = await axios.post(`${VITE_API_URL}/algorithm/${algo}/`, {
         array: graph,
         startNode: startNode,
         goalNode: goalNode,

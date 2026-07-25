@@ -41,7 +41,7 @@ const AlgorithmSection = () => {
     const algo = !activeAlgorithm
       ? null
       : activeAlgorithm.replaceAll(" ", "").toLowerCase();
-    const res = await axios.get(`${VITE_API_URL}algorithm/${algo}`);
+    const res = await axios.get(`${VITE_API_URL}/algorithm/${algo}`);
     setActiveAlgorithmData(res.data);
   };
 

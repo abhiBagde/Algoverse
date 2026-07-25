@@ -19,7 +19,7 @@ const TreeUI = () => {
   //run algorithm
   const runAlgo = async () => {
     const algo = activeAlgorithm.replaceAll(" ", "").toLowerCase();
-    const res = await axios.post(`${VITE_API_URL}algorithm/${algo}/`, {
+    const res = await axios.post(`${VITE_API_URL}/algorithm/${algo}/`, {
       array: treeData,
     });
 

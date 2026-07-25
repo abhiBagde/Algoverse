@@ -21,9 +21,12 @@ const App = () => {
       <div className="flex w-[50%]  justify-between  h-[calc(100dvh-150px)]   flex-col ">
         <Thought className=" tracking-wide pt-10 pl-6 wrap-break-word md:max-w-sm lg:max-w-lg " />
 
-        <RecentNotes className="text-xl border-black/50  flex-col items-center  p-3 border-2 my-auto  border-dashed rounded-lg w-[80%] min-h-40  mx-auto flex max-h-[45%]" />
+        <RecentNotes className="text-xl border-black/50  flex-col items-center  p-3 border-2 my-auto  border-dashed rounded-lg w-[80%]   mx-auto flex max-h-[45%]" />
       </div>
-      <img className="w-100 h-100 mx-auto " src="src\assets\HomePageImg.png" />
+      <img
+        className="w-100 h-100 mx-auto "
+        src=".\dist\assets\HomePageImg.png"
+      />
     </div>
   );
 };

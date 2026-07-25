@@ -34,7 +34,7 @@ const DsSection = () => {
 
   const getDsData = async () => {
     const ds = !actveDS ? null : actveDS.replaceAll(" ", "").toLowerCase();
-    const res = await axios.get(`${VITE_API_URL}datastructure/${ds}`);
+    const res = await axios.get(`${VITE_API_URL}/datastructure/${ds}`);
     setActiveDsData(res.data);
   };
 
