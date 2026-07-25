@@ -23,10 +23,7 @@ const App = () => {
 
         <RecentNotes className="text-xl border-black/50  flex-col items-center  p-3 border-2 my-auto  border-dashed rounded-lg w-[80%]   mx-auto flex max-h-[45%]" />
       </div>
-      <img
-        className="w-100 h-100 mx-auto "
-        src=".\dist\assets\HomePageImg.png"
-      />
+      <img className="w-100 h-100 mx-auto " src="src\assets\HomePageImg.png" />
     </div>
   );
 };
