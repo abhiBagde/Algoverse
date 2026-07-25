@@ -1,16 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import NoteSidebar from "../components/NoteSidebar";
 import NoteEditor from "../components/NoteEditor";
 import CreateNoteModal from "../components/CreateNoteModal";
 import DeleteNoteModal from "../components/DeleteNoteModal";
 import axios from "axios";
+import AuthProvider from "../context/AuthProvider";
+import AuthContext from "../context/AuthContext";
+import { Link } from "react-router-dom";
 
 const Notes = () => {
   const VITE_API_URL = import.meta.env.VITE_API_URL;
   const token = localStorage.getItem("access");
   const [activeNote, setActiveNote] = useState();
   const [noteList, setNoteList] = useState([]);
-
+  const { isLoggedIn } = useContext(AuthContext);
   //Popup for create or delete note
   const [modalCreateOpen, setModalCreateOpen] = useState(false);
   const [modalDeleteOpen, setModalDeleteOpen] = useState(false);
@@ -55,6 +58,18 @@ const Notes = () => {
     getNotesList();
   }, [activeNote]);
 
+  if (!isLoggedIn) {
+    return (
+      <div className="flex justify-center items-center border-dashed  border-2 p-3 gap-3 flex-row h-[calc(100dvh-130px)]  rounded-2xl  mt-4  w-full ">
+        <p className=" text-2xl ">
+          <Link to={"/auth/register"} className=" underline ">
+            Sign in
+          </Link>{" "}
+          to access notes
+        </p>
+      </div>
+    );
+  }
   return (
     <div className="flex p-3 gap-3 flex-row h-[calc(100dvh-130px)]  rounded-2xl  w-full mt-2 ml-2">
       <NoteSidebar

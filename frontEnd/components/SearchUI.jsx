@@ -39,7 +39,6 @@ const SortingUI = () => {
 
   // Linear Search Algorithm
   const runAlgo = async (e) => {
-    console.log(searchValue);
     if (animate) return;
     cancelAnimation.current = false;
     setFound(null);
@@ -53,7 +52,6 @@ const SortingUI = () => {
     setDisplayArray(res.data.steps[0]["array"]);
     setAnimate(true);
     steps.shift();
-    console.log(steps);
     animateDisplay(steps);
   };
   //Animation function for Updating the display array
@@ -65,7 +63,6 @@ const SortingUI = () => {
       if (cancelAnimation.current) {
         break; // Stop the animation immediately
       }
-      console.log(step);
       setCurrStep(step);
       await sleep(speed);
       if (step?.type == "found") break;
@@ -186,7 +183,6 @@ const SortingUI = () => {
                 );
               })
             : displayArray.map((arr, index) => {
-                console.log(displayArray[currStep?.high]);
                 const compareHighlight =
                   currStep?.type === "compare" && currStep?.high == index;
                 const compareHighlight2 =

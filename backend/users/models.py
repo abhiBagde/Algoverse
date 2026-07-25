@@ -17,3 +17,4 @@ class User(AbstractUser):
         choices=AVATAR_CHOICES, default="avatar1.webp", blank=True, max_length=100
     )
     email = models.CharField(max_length=150, unique=True)
+    

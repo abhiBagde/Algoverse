@@ -10,7 +10,6 @@ const ProfileAvatar = () => {
   const [selectedAvatar, setSelectedAvatar] = useState();
   const selectAvatar = (avatar) => {
     setSelectedAvatar(avatar.name);
-    console.log(avatar);
   };
   const [avatars, setAvatars] = useState(["avatar1.webp"]);
   useEffect(() => {
@@ -18,10 +17,7 @@ const ProfileAvatar = () => {
       try {
         const response = await axios.get(`${VITE_API_URL}/user/avatars`);
         setAvatars(response.data);
-        console.log(response.data);
-      } catch (error) {
-        console.log("failed to fetch", error);
-      }
+      } catch (error) {}
     }
     fetchAvatars();
   }, []);
@@ -39,12 +35,9 @@ const ProfileAvatar = () => {
           },
         },
       );
-      console.log(response.data);
       await loadUser();
       navigate("/");
-    } catch (error) {
-      console.log(error.response?.data);
-    }
+    } catch (error) {}
   };
   return (
     <div className="flex flex-col items-center gap-13 relative top-20 ">

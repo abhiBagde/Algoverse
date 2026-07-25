@@ -118,5 +118,3 @@ import pyperclip
 json_text = json.dumps(steps, indent=4)
 
 pyperclip.copy(json_text)
-
-print("Copied to clipboard!")

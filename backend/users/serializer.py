@@ -13,6 +13,16 @@ class UserDataSerializer(serializers.ModelSerializer):
         model = User
         fields = ["username", "email", "profileAvatar"]
 
+class UserGoogleRegisterSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ["email", "username", "google_id"]
+
+    def create(self,validated_data):
+        user = User(**validated_data)
+        user.set_unusable_password()
+        user.save()
+        return user
 
 class UserRegisterSerializer(serializers.ModelSerializer):
     class Meta:

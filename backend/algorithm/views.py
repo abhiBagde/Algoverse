@@ -90,7 +90,6 @@ class AlgorithmData(APIView):
 class DataStructure(APIView):
     permission_classes = [AllowAny]
     def get(self,request,dataStructure):
-        print(dataStructure)
         filename = ds_choices.get(dataStructure)
 
         if filename is None:

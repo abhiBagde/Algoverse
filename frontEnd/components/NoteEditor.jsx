@@ -20,12 +20,10 @@ export default function App({
   // Saving Note
   const VITE_API_URL = import.meta.env.VITE_API_URL;
   const token = localStorage.getItem("access");
-  console;
 
   const debouncedSave = useMemo(
     () =>
       debounce(async (jsonBlocks) => {
-        console.log(jsonBlocks);
         await axios.put(
           `${VITE_API_URL}/notes/${activeNote}/`,
           {

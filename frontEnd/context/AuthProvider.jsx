@@ -6,13 +6,13 @@ export default function AuthProvider({ children }) {
   const [authUser, setAuthUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const VITE_API_URL = import.meta.env.VITE_API_URL;
+
+  const access = localStorage.getItem("access");
+  const refresh = localStorage.getItem("refresh");
   // Derived state
   const isLoggedIn = authUser !== null;
   const [authTrigger, setAuthTrigger] = useState(false);
   async function loadUser() {
-    const access = localStorage.getItem("access");
-    const refresh = localStorage.getItem("refresh");
-
     // 1. Early exit if no tokens exist
     if (!access && !refresh) {
       setAuthUser(null);
@@ -32,6 +32,7 @@ export default function AuthProvider({ children }) {
       if (access) {
         try {
           const response = await fetchUserData(access);
+
           setAuthUser(response.data);
           return; // Success, exit function
         } catch (error) {
@@ -53,6 +54,7 @@ export default function AuthProvider({ children }) {
 
         // Retry fetching user with the new access token
         const response = await fetchUserData(newAccess);
+        await loadUser();
         setAuthUser(response.data);
         setAuthTrigger((prev) => !prev);
       } else {
@@ -81,6 +83,7 @@ export default function AuthProvider({ children }) {
       setAuthUser,
       VITE_API_URL,
       loading,
+      access,
       loadUser,
       isLoggedIn,
     }),

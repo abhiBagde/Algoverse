@@ -43,7 +43,6 @@ const ComplexityRunBar = ({ runAlgo }) => {
       <button
         onClick={() => {
           speed == 1000 ? setSpeed(100) : setSpeed(speed + 100);
-          console.log(speed);
         }}
         className=" hover:cursor-pointer whitespace-nowrap text-md border-2 -ml-2 rounded py-0.5 border-dashed hover:bg-red-200 bg-red-100 px-2 "
       >

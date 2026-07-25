@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import { RoughRectangle } from "../components/graphics/RoughBox";
 import Thought from "../components/Thought";
@@ -11,23 +11,19 @@ import DataStructures from "../Pages/DataStructures";
 import Algorithms from "../Pages/Algorithms";
 import AuthContext from "../context/AuthContext";
 import RecentNotes from "../components/RecentNotes";
+import HomeAnimation from "../components/graphics/HomeAnimation";
 
 const App = () => {
-  const { authUser, loading, isLoggedIn } = useContext(AuthContext);
+  const { authUser, loading, isLoggedIn, loadUser } = useContext(AuthContext);
+
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex w-[90%] mt-10 self-center flex-row justify-between">
-        <Thought className=" tracking-wide self-center wrap-break-word md:max-w-sm lg:max-w-lg " />
+    <div className="flex flex-row mt-10 gap-8">
+      <div className="flex w-[50%]  justify-between  h-[calc(100dvh-150px)]   flex-col ">
+        <Thought className=" tracking-wide pt-10 pl-6 wrap-break-word md:max-w-sm lg:max-w-lg " />
 
-        <RecentNotes className="text-2xl flex w-sm" />
+        <RecentNotes className="text-xl border-black/50  flex-col items-center  p-3 border-2 my-auto  border-dashed rounded-lg w-[80%] min-h-40  mx-auto flex max-h-[45%]" />
       </div>
-      <div className="flex flex-row align-middle justify-center mx-auto gap-38 w-[80%] ">
-        <RoughRectangle>
-          <Problems />
-        </RoughRectangle>
-
-        <PostitNote className="self-center" />
-      </div>
+      <img className="w-100 h-100 mx-auto " src="src\assets\HomePageImg.png" />
     </div>
   );
 };

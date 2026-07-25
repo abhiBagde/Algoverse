@@ -61,7 +61,6 @@ const SortingUI = () => {
     const res = await axios.post(`${VITE_API_URL}algorithm/${algo}/`, {
       array: array,
     });
-    console.log(res);
     setAnimate(true);
     animateDisplay(res.data.steps);
   };
@@ -129,8 +128,6 @@ const SortingUI = () => {
         {!animate
           ? displayArray.map((arr, index) => (
               <div key={index} className=" items-start p-0 m-0">
-                {/* {console.log("barWidth , BarHeight", barWidth(arr), BarHeight())} */}
-                {console.log(divHeight)}
                 <RoughBox
                   width={barWidth(arr)}
                   height={BarHeight()}
@@ -154,7 +151,6 @@ const SortingUI = () => {
               currStep?.type === "Final Sorted" ? (fill = "#A5F3FC") : "";
               return (
                 <div key={index} className=" items-start p-0 m-0">
-                  {/* {console.log("barWidth , BarHeight", barWidth(arr), BarHeight())} */}
                   <RoughBox
                     width={barWidth(arr)}
                     height={BarHeight()}

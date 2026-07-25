@@ -77,12 +77,6 @@ const GraphUI = () => {
   };
   useLayoutEffect(() => {
     if (!parentRef.current) return;
-    console.log({
-      clientWidth: parentRef.current.clientWidth,
-      scrollWidth: parentRef.current.scrollWidth,
-      clientHeight: parentRef.current.clientHeight,
-      scrollHeight: parentRef.current.scrollHeight,
-    });
     requestAnimationFrame(() => {
       parentRef.current.scrollTop = parentRef?.current?.clientHeight / 2;
     });
@@ -112,7 +106,6 @@ const GraphUI = () => {
         startNode: startNode,
         goalNode: goalNode,
       });
-      console.log("response :", res.data.steps);
       setSteps(res.data.steps);
       setAnimate(true);
     };
@@ -123,7 +116,6 @@ const GraphUI = () => {
       setSteps([]);
     }, [value]);
 
-    console.log("Graph :", graph);
     return (
       <div className="flex flex-col  h-full">
         <ComplexityRunBar runAlgo={runAlgo} />
@@ -160,7 +152,6 @@ const GraphUI = () => {
         startNode: startNode,
         goalNode: goalNode,
       });
-      console.log("response :", res.data.steps);
       setSteps(res.data.steps);
       setAnimate(true);
     };
@@ -171,7 +162,6 @@ const GraphUI = () => {
       setSteps([]);
     }, [value]);
 
-    // console.log("Graph :", graph);
     return (
       <div className="flex flex-col h-full">
         <ComplexityRunBar runAlgo={runAlgoD} />
@@ -234,7 +224,6 @@ const GraphUI = () => {
           ref={parentRef}
           className="flex overflow-scroll scrollbar-thin scrollbar-track-transparent scrollbar-thumb-black/70  h-[calc(100dvh-290px)]   "
         >
-          {/* {console.log(size.width, size.height)} */}
           <RoughGraphBFS
             className={" scale-80 -mx-10 "}
             graph={graph}
@@ -263,7 +252,6 @@ const GraphUI = () => {
         startNode: startNode,
         goalNode: goalNode,
       });
-      console.log("response :", res.data.steps);
       setSteps(res.data.steps);
       setAnimate(true);
     };
@@ -274,7 +262,6 @@ const GraphUI = () => {
       setSteps([]);
     }, [value]);
 
-    // console.log("Graph :", graph);
     return (
       <div className="flex flex-col h-full">
         <ComplexityRunBar runAlgo={runAlgoD} />
@@ -366,7 +353,6 @@ const GraphUI = () => {
         startNode: startNode,
         goalNode: goalNode,
       });
-      console.log("response :", res.data.steps);
       setSteps(res.data.steps);
       setAnimate(true);
     };
@@ -377,7 +363,6 @@ const GraphUI = () => {
       setSteps([]);
     }, [value]);
 
-    console.log("Graph :", graph);
     return (
       <div className="flex flex-col h-full">
         <ComplexityRunBar runAlgo={runAlgoBFS} />
@@ -441,7 +426,6 @@ const GraphUI = () => {
           ref={parentRef}
           className="flex overflow-scroll scrollbar-thin scrollbar-track-transparent scrollbar-thumb-black/70  h-[calc(100dvh-290px)]   "
         >
-          {console.log(size.width, size.height)}
           <RoughGraphBFS
             className={" scale-80 -mx-10 "}
             graph={graph}
