@@ -40,7 +40,7 @@ const NoteSidebar = ({
         </button>
 
         <button
-          onClick={() => setModalDeleteOpen(true)}
+          onClick={() => (!activeNote ? <></> : setModalDeleteOpen(true))}
           className="border-3 border-red-400 hover:cursor-pointer  text-red-400 py-1 rounded m-1"
         >
           Delete Note

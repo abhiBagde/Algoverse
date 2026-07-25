@@ -16,4 +16,5 @@ urlpatterns = [
     path("algorithm/<str:algorithm>/",AlgorithmData.as_view(),name="algorithm_details"),
     path("datastructure/<str:dataStructure>/",DataStructure.as_view(),name="DataStructure_details"),
     path("admin/", admin.site.urls),
+    path('accounts/', include('allauth.urls')),
 ]

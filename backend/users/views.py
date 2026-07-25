@@ -5,13 +5,17 @@ from django.contrib.auth import authenticate
 from .serializer import (
     UserRegisterSerializer,
     UserAvatarUpdateSerializer,
-    UserDataSerializer,
+    UserDataSerializer,UserGoogleRegisterSerializer
 )
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from .models import User
 from rest_framework_simplejwt.tokens import RefreshToken
 from notes.views import create_default_notes
-
+from google.oauth2 import id_token
+from google.auth.transport import requests as google_requests
+from django.conf import settings
+from django.contrib.auth.hashers import make_password
+import requests
 # Create your views here.
 
 
@@ -88,7 +92,46 @@ class UserData(APIView):
         serializer = UserDataSerializer(request.user)
         return Response(serializer.data)
 
+class GoogleLogin(APIView):
+    permission_classes=[AllowAny]
+    def post(self,request):
+        
+        access_token = request.data.get("access_token")
+        response = requests.get(
+    "https://www.googleapis.com/oauth2/v3/userinfo",
+    headers={
+        "Authorization": f"Bearer {access_token}"}) 
+        
+        google_user = response.json()
+        
+        email = google_user["email"]
+        google_id = google_user["sub"]
+        name = google_user["given_name"]
 
+        user = User.objects.filter(email = email).first()
+
+        if user:
+            if not user.google_id:
+                user.google_id = google_id
+                user.save()
+                
+        else : 
+            
+            serializer = UserGoogleRegisterSerializer(data = {"email" : email,"username" :name,"google_id": google_id})
+            if not serializer.is_valid():
+                print(serializer.errors)
+                return Response(serializer.errors, status=400)
+            user = serializer.save()
+            
+            create_default_notes(user)
+
+        refresh = RefreshToken.for_user(user)
+        return Response(
+            {
+                "refresh": str(refresh),
+                "access": str(refresh.access_token),
+            }
+        )
 class UserRegister(APIView):
     permission_classes = [AllowAny]
 

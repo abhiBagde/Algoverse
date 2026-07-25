@@ -20,7 +20,6 @@ export default function RoughGraph({
   circleFill,
 }) {
   const { animate, setAnimate, speed } = useGlobal();
-  // console.log(animate);
   const canvasRef = useRef(null);
   const Cheight = height;
   const Cwidth = width;
@@ -47,10 +46,8 @@ export default function RoughGraph({
         offset.push(start + i * gap);
       }
     }
-    // console.log(offset);
     return offset;
   };
-  // console.log(generateOffset(11, 100));
   //Draw Arrow function
   function drawArrow(rc, x1, y1, x2, y2) {
     // Main line
@@ -68,7 +65,6 @@ export default function RoughGraph({
     rc.line(x2, y2, x3, y3, { roughness: 0.2, strokeWidth: 1.5 });
     rc.line(x2, y2, x4, y4, { roughness: 0.2, strokeWidth: 1.5 });
   }
-  // console.log(graph);
 
   // Weights
   function drawWeight(ctx, x1, y1, x2, y2, weight) {
@@ -121,7 +117,6 @@ export default function RoughGraph({
         }
       });
     }
-    // console.log(levels);
     //calulating positions using node
     let y = height / 2;
     let x = 20;
@@ -143,7 +138,6 @@ export default function RoughGraph({
         };
       });
     });
-    // console.log(levels);
 
     // //intialize x and y for the first node
     // let y = height / 2;
@@ -197,7 +191,6 @@ export default function RoughGraph({
         const x2 = nodePositions[child.node].x;
         const y2 = nodePositions[child.node].y;
 
-        // console.log(directed);
         if (directed) {
           drawArrow(rc, x1, y1, x2 + xArrow, y2 + yArrow);
         } else {

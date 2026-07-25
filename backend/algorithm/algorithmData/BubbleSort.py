@@ -26,7 +26,6 @@ class BubbleSortAlgo:
     def __init__(self, data):
         self.array = data["array"]
         self.steps = []
-        # print(self.array)
     
     def emit(self, eventType, **kwargs):
         self.steps.append({"type": eventType,  **kwargs})
@@ -42,12 +41,9 @@ class BubbleSortAlgo:
                     self.array[j], self.array[j + 1] = self.array[j + 1], self.array[j]
                     self.emit("swap", indices=[j, j + 1])
                     swap = True
-            # print("Pass", i)
             if swap == False:
                 self.emit("Final Sorted")
                 # for i in range(len(self.steps)):
-                #     # print(self.steps[i], "\n")
-                # # print(len(self.steps))
 
                 break
         return self.steps

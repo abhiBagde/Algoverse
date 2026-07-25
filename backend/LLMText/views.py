@@ -46,5 +46,4 @@ Generate 30 words of content from one of the above styles for programming and da
     )
 
     content = interaction.output_text
-    print(content)
     return Response({"content": content})

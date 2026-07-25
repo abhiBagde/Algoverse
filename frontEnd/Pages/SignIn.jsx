@@ -23,8 +23,11 @@ const SignIn = () => {
       });
       localStorage.setItem("refresh", response.data.refresh);
       localStorage.setItem("access", response.data.access);
+
       await loadUser();
+
       navigate("/");
+      window.location.reload();
     } catch (error) {
       const data = error.response?.data;
 

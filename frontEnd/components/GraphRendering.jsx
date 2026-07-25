@@ -1,7 +1,7 @@
 import React from "react";
 import { useDS } from "./DSGlobal";
 import RoughGraph from "../components/graphics/RoughGraph";
-import RoughTree from "../components/graphics/RoughTree";
+import RoughTree from "../components/graphics/RoughTreeImg";
 const GraphRendering = () => {
   const { actveDS } = useDS();
   if (actveDS == "Disjoint Set Union") {
@@ -17,7 +17,7 @@ const GraphRendering = () => {
     return (
       <div className="flex flex-col gap-4 items-center justify-center">
         <RoughTree
-          className={" pt-10 pr-7 -my-30 scale-60"}
+          className={" pt-14 pr-7 -my-30 scale-60"}
           tree={tree}
           yArrow={-25}
           circleSize={50}
@@ -49,7 +49,7 @@ const GraphRendering = () => {
     return (
       <div className="flex flex-col gap-4 items-center justify-center">
         <RoughGraph
-          className={" pb-5 -my-30 scale-60"}
+          className={"  -my-30 scale-60"}
           graph={graph}
           yArrow={1}
           xArrow={-25}
@@ -101,7 +101,7 @@ const GraphRendering = () => {
     return (
       <div className="flex flex-col gap-4 items-center justify-center">
         <RoughGraph
-          className={"pb-15 -my-30 scale-60"}
+          className={"pb-5 pt-5 -my-30 scale-60"}
           graph={graph}
           yArrow={-25}
           circleSize={50}

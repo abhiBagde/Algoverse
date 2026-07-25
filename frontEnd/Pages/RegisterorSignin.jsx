@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGoogle } from "@fortawesome/free-brands-svg-icons";
 import { useState } from "react";
 import axios from "axios";
+import { useGoogleLogin } from "@react-oauth/google";
 
 const RegisterorSignin = () => {
   const navigate = useNavigate();
@@ -24,6 +25,7 @@ const RegisterorSignin = () => {
       localStorage.setItem("access", response.data.access);
 
       navigate("/auth/profileavatar");
+      window.location.reload();
     } catch (error) {
       setError(
         Object.values(error.response?.data)[0] || "Something went wrong.",
@@ -31,6 +33,17 @@ const RegisterorSignin = () => {
       console.error("Form Failed", error.response?.data?.error);
     }
   }
+  const login = useGoogleLogin({
+    onSuccess: async (tokenResponse) => {
+      const response = await axios.post(`${apiUrl}/user/google-login/`, {
+        access_token: tokenResponse.access_token,
+      });
+      localStorage.setItem("refresh", response.data.refresh);
+      localStorage.setItem("access", response.data.access);
+      navigate("/auth/profileavatar");
+      window.location.reload();
+    },
+  });
   return (
     <div className="min-h-screen flex flex-col items-center justify-center ">
       <Form
@@ -69,8 +82,12 @@ const RegisterorSignin = () => {
             >
               Register
             </button>
-            <button className="w-full bg-black mb-2 text-white rounded py-2">
-              sign in with Google <FontAwesomeIcon icon={faGoogle} />
+            <button
+              type="button"
+              onClick={() => login()}
+              className="w-full bg-black mb-2 text-white rounded py-2"
+            >
+              Sign in with Google <FontAwesomeIcon icon={faGoogle} />
             </button>
           </div>
           <p>

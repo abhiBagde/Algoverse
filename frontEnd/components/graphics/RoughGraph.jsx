@@ -17,8 +17,6 @@ export default function RoughGraph({
   text,
   circleFill,
 }) {
-  console.log("Generated Graph :", graph);
-
   const canvasRef = useRef(null);
   const Cheight = height;
   const Cwidth = width;
@@ -39,7 +37,6 @@ export default function RoughGraph({
     }
     return offset;
   };
-  // console.log(generateOffset(11, 100));
   //Draw Arrow function
   function drawArrow(rc, x1, y1, x2, y2) {
     // Main line
@@ -57,8 +54,6 @@ export default function RoughGraph({
     rc.line(x2, y2, x3, y3, { roughness: 0.2, strokeWidth: 1.5 });
     rc.line(x2, y2, x4, y4, { roughness: 0.2, strokeWidth: 1.5 });
   }
-  // console.log(graph);
-
   // Weights
   function drawWeight(ctx, x1, y1, x2, y2, weight) {
     const midX = (x1 + x2) / 2;

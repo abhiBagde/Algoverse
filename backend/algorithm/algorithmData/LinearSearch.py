@@ -22,8 +22,6 @@ class LinearSearchAlgo:
   def __init__(self, data):
     self.array = data["array"]
     self.searchItem = int(data["search"])
-    print("search",self.searchItem)
-    print("search",self.array)
     self.steps = []
 
   def emit(self,eventType,**kwargs):
@@ -37,5 +35,4 @@ class LinearSearchAlgo:
         return self.steps
       self.emit("compare",Index=n)
     self.emit("Not Found",Index="")
-    print(self.steps)
     return self.steps

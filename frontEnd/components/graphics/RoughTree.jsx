@@ -3,7 +3,7 @@ import { Children } from "react";
 import rough from "roughjs";
 import { useGlobal } from "../globalVar";
 
-export default function RoughTree({
+export default function RTH({
   fill,
   height,
   x,
@@ -31,7 +31,6 @@ export default function RoughTree({
   const frame = steps[currStep];
   const visitedSet = new Set(frame?.visited || []);
   const current = frame?.current;
-  console.log(visitedSet);
   //generateOffset for the child nodes
   const generateOffset = (len, gap) => {
     const offset = [];
@@ -48,7 +47,6 @@ export default function RoughTree({
     }
     return offset;
   };
-  // console.log(generateOffset(11, 100));
   //Draw Arrow function
   function drawArrow(rc, x1, y1, x2, y2) {
     // Main line
@@ -136,7 +134,6 @@ export default function RoughTree({
     Object.keys(positions).forEach((node, id) => {
       //coloring according to state
       let fillColor = circleFill;
-      console.log("node :", node);
       if (visitedSet.has(node)) fillColor = "#4ade80";
 
       if (current === node) fillColor = "#ef4444";

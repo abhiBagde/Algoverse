@@ -2,7 +2,7 @@ import React from "react";
 import { useDS } from "./DSGlobal";
 import RoughCircle from "./graphics/RoughCircle";
 import RoughLine from "./graphics/RoughLine";
-import RoughTree from "../components/graphics/RoughTree";
+import RoughTree from "../components/graphics/RoughTreeImg";
 const TreeRendering = () => {
   const { actveDS } = useDS();
 

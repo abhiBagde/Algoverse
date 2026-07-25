@@ -93,7 +93,6 @@ class MergeSortAlgo:
           j += 1
           k += 1
   def mergesort(self,left,right):
-    print(self.array)
     if left >=right:
         return;
     mid = (left +right) //2
@@ -103,7 +102,6 @@ class MergeSortAlgo:
 
   def run(self):
     self.mergesort(0,len(self.array)-1)
-    print("test")
     return self.steps
 
     
