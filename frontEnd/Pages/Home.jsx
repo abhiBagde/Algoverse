@@ -12,6 +12,7 @@ import Algorithms from "../Pages/Algorithms";
 import AuthContext from "../context/AuthContext";
 import RecentNotes from "../components/RecentNotes";
 import HomeAnimation from "../components/graphics/HomeAnimation";
+import HomePageImg from "./assets/HomePageImg.png";
 
 const App = () => {
   const { authUser, loading, isLoggedIn, loadUser } = useContext(AuthContext);
@@ -23,7 +24,7 @@ const App = () => {
 
         <RecentNotes className="text-xl border-black/50  flex-col items-center  p-3 border-2 my-auto  border-dashed rounded-lg w-[80%]   mx-auto flex max-h-[45%]" />
       </div>
-      <img className="w-100 h-100 mx-auto " src="./assets/HomePageImg.png" />
+      <img className="w-100 h-100 mx-auto " src={HomePageImg} />
     </div>
   );
 };
