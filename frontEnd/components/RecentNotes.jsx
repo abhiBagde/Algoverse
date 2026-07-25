@@ -4,12 +4,14 @@ import AuthContext from "../context/AuthContext";
 import { Link } from "react-router-dom";
 
 const RecentNotes = ({ className }) => {
-  const { VITE_API_URL, access, isLoggedIn, loading } = useContext(AuthContext);
+  const { VITE_API_URL, isLoggedIn, loading } = useContext(AuthContext);
   const [noteList, setNoteList] = useState([]);
+
   // Fetching notes from the database
   const getNotesList = async () => {
+    const token = localStorage.getItem("access");
     const response = await axios.get(`${VITE_API_URL}/notes/notelist/`, {
-      headers: { Authorization: `Bearer ${access}` },
+      headers: { Authorization: `Bearer ${token}` },
     });
     setNoteList(response.data);
   };
@@ -17,7 +19,7 @@ const RecentNotes = ({ className }) => {
     if (isLoggedIn) {
       getNotesList();
     }
-  }, [isLoggedIn, access]);
+  }, [isLoggedIn]);
   if (loading) {
     return <div className={className}>Loading...</div>;
   }
