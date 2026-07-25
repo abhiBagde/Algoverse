@@ -40,7 +40,7 @@ const TreeUI = () => {
       parentSet.add(Math.floor(Math.random() * 26));
     }
     const parentList = [...parentSet].map((i) => nodes[i]);
-
+    //
     parentList.forEach((node) => {
       graph[node] = [];
     });
