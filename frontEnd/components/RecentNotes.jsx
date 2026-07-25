@@ -7,9 +7,9 @@ const RecentNotes = ({ className }) => {
   const { VITE_API_URL, isLoggedIn, loading } = useContext(AuthContext);
   const [noteList, setNoteList] = useState([]);
 
+  const token = localStorage.getItem("access");
   // Fetching notes from the database
   const getNotesList = async () => {
-    const token = localStorage.getItem("access");
     const response = await axios.get(`${VITE_API_URL}/notes/notelist/`, {
       headers: { Authorization: `Bearer ${token}` },
     });
