@@ -25,7 +25,6 @@ const RegisterorSignin = () => {
       localStorage.setItem("access", response.data.access);
 
       navigate("/auth/profileavatar");
-      window.location.reload();
     } catch (error) {
       setError(
         Object.values(error.response?.data)[0] || "Something went wrong.",
@@ -41,7 +40,6 @@ const RegisterorSignin = () => {
       localStorage.setItem("refresh", response.data.refresh);
       localStorage.setItem("access", response.data.access);
       navigate("/auth/profileavatar");
-      window.location.reload();
     },
   });
   return (

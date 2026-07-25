@@ -27,7 +27,6 @@ const SignIn = () => {
       await loadUser();
 
       navigate("/");
-      window.location.reload();
     } catch (error) {
       const data = error.response?.data;
 
