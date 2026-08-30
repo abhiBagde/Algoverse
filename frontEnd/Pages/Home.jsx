@@ -12,7 +12,7 @@ import Algorithms from "../Pages/Algorithms";
 import AuthContext from "../context/AuthContext";
 import RecentNotes from "../components/RecentNotes";
 import HomeAnimation from "../components/graphics/HomeAnimation";
-import HomePageImg from "../src/assets/HomePageImg.png";
+import HomePageImg from "../src/assets/HomePageImg.webp";
 
 const App = () => {
   const { authUser, loading, isLoggedIn, loadUser } = useContext(AuthContext);
